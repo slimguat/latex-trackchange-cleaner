@@ -66,15 +66,6 @@ Run the cleaner against the sample:
 python trackchange_reducer.py test_cases.tex -o test_cases_final.tex -v 2
 ```
 
-### Git
-Repo is initialized locally. Ignored paths: `.venv/`, `Unpush/`, Python caches, LaTeX build outputs, and generated finals. To push to your remote (replace with your repo URL):
-```bash
-git remote add origin <your-repo-url>
-git add .
-git commit -m "Add track change cleaner"
-git push -u origin main
-```
-
 ## Notes
 - Overwrite protection: the cleaner aborts if the target output file already exists.
 - Verbose summaries include per-macro counts when `-v` is set.
