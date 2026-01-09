@@ -1,0 +1,15 @@
+.venv/
+Unpush/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.pdf
+main_final.tex
+test_cases_final.tex

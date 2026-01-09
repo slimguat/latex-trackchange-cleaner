@@ -1,0 +1,59 @@
+\documentclass{article}
+% Preamble content should remain unchanged, even if words like added/deleted appear.
+\newcommand{\testmacro}{added deleted replaced}
+
+\begin{document}
+Plain words added deleted replaced should stay untouched.
+
+Simple added: \added{This sentence remains.}
+Simple deleted: \deleted{This sentence disappears.}
+Simple replaced: \replaced{New text}{Old text} here.
+Simple deletedmath in inline math: $E = mc^2 + \deletedmath{\frac{1}{2}}$.
+
+Multiple macros in one line: \added{keep1} and \deleted{drop1} then \replaced{keep2}{drop2}.
+
+Multiline added with nested braces:
+\added{
+First line with {braces}.
+Second line with \textbf{bold} content.
+Third line.
+}
+
+Multiline deleted block:
+\deleted{
+Line one to drop.
+Line two to drop.
+Line three to drop.
+}
+
+Multiline replaced block:
+\replaced{
+Fresh paragraph kept.
+Spans multiple lines.
+}{
+Old paragraph to remove.
+Also multiple lines.
+}
+
+Nested commands:
+\added{Outer keeps \added{inner keeps too} and \replaced{new bit}{old bit}.}
+\deleted{Outer drop with \deleted{inner drop} still gone.}
+
+Malformed macros that should remain (and warn in verbose=2):
+% Missing opening brace
+\added this should stay as-is.
+% Missing second argument
+\replaced{only first argument}
+% Unbalanced brace
+\deleted{oops
+
+Words that look like commands but are not: added{no} deleted{no} replaced{no}.
+
+Edge case: command split by newline before brace
+\added
+{Split brace on next line should still work.}
+
+Command immediately followed by punctuation:
+\added{Word}, followed by comma.
+
+\end{document}

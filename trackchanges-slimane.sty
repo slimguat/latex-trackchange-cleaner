@@ -1,0 +1,47 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{trackchanges-slimane}[2025/12/15 Simple change-tracking macros]
+
+% Load dependencies (safe even if already loaded)
+\RequirePackage[normalem]{ulem} % for \sout
+\RequirePackage{xcolor}
+\RequirePackage{xparse}
+\RequirePackage{cancel}         % for \xcancel in math
+\RequirePackage{lineno}
+\RequirePackage{ulem}
+
+% Toggle
+\newif\ifshowchanges
+
+%-------------------------------- User options -------------------------------
+\showchangesfalse % user can override after loading the package 
+% \showchangestrue  % uncomment and replace to show changes  
+%-----------------------------------------------------------------------------
+
+% Colors
+\definecolor{chgadd}{RGB}{0,180,0}   % green for additions
+\definecolor{chgdel}{RGB}{200,0,0}   % red for deletions
+
+% Robust commands
+\DeclareRobustCommand{\addedtext}[1]{{\color{chgadd}#1}}
+\DeclareRobustCommand{\deletedtext}[1]{{\color{chgdel}#1}} % or \sout{#1} if wanted
+
+% Public macros
+\NewDocumentCommand{\added}{m}{%
+  \ifshowchanges \addedtext{#1}\else #1\fi
+}
+
+\NewDocumentCommand{\deleted}{m}{%
+  % In review: show; In final: hide
+  \ifshowchanges \deletedtext{#1}\else\relax\fi
+}
+
+\NewDocumentCommand{\replaced}{mm}{%
+  % old→new: argument order is (new, old) in your current usage
+  \ifshowchanges \addedtext{#1}\else #1\fi
+}
+
+\NewDocumentCommand{\deletedmath}{m}{%
+  \ifshowchanges {\color{chgdel}\xcancel{#1}}\else\relax\fi
+}
+
+\endinput
